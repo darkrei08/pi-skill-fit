@@ -67,6 +67,15 @@ npm test
 
 Optionally expose the `pi-skill-fit` binary: `npm link`.
 
+## Architecture
+
+![pi-skill-fit architecture: the operator and the Pi agent session drive the CLI and the Pi extension, which share skill discovery, role filtering, override merging and the token ranker](docs/archify/pi-skill-fit.svg)
+
+Both entry points run the same three stages: discovery reads `name`, `description` and
+`triggers` from every `SKILL.md` under the roots, override tokens are merged in, and the
+ranker scores token overlap. The CLI narrows the list by role first and prints a table or
+JSON; the extension appends a capped block to the system prompt.
+
 ## Usage
 
 ```text
