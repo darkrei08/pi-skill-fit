@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "941c9e1c-e4ed-4556-bd3e-a43a797f98d2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme/.archify/architecture-pi-skill-fit-20261211-003823/candidate.json",
+  "output": "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme/.archify/architecture-pi-skill-fit-20261211-003823/pi-skill-fit.html",
+  "specification": {
+    "sha256": "39efdf2aff0145d0dcdea2cfe5d60bfbcb40d222a674cabe213107eebb3c2362",
+    "bytes": 5123
+  },
+  "artifact": {
+    "sha256": "c11e837b63b6d8f87ccf169c9f0958e22bc1caf6bb7a451ac0de51a6773883d1",
+    "bytes": 958898
+  }
+}

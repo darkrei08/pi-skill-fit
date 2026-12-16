@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme/.archify/architecture-pi-skill-fit-20261211-003823/candidate.json",
+    "sha256": "39efdf2aff0145d0dcdea2cfe5d60bfbcb40d222a674cabe213107eebb3c2362",
+    "bytes": 5123
+  },
+  "artifact": {
+    "path": "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme/.archify/architecture-pi-skill-fit-20261211-003823/pi-skill-fit.html",
+    "sha256": "c11e837b63b6d8f87ccf169c9f0958e22bc1caf6bb7a451ac0de51a6773883d1",
+    "bytes": 958898
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme/.archify/architecture-pi-skill-fit-20261211-003823/review-5/pi-skill-fit.finalize.json",
+    "summaryReceipt": "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme/.archify/architecture-pi-skill-fit-20261211-003823/review-5/pi-skill-fit.finalize-summary.json",
+    "browserCheckReceipt": "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme/.archify/architecture-pi-skill-fit-20261211-003823/review-5/pi-skill-fit.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "a82257cd82ee77e909162ecd80a9341beae68a6f",
+    "count": 15
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "/root/.nvm/versions/node/v22.23.4/bin/node",
+        "/root/.agents/skills/archify/bin/archify.mjs",
+        "start",
+        "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme",
+        "--ir",
+        "/root/.herdr/worktrees/pi-skill-fit/docs-archify-readme/.archify/architecture-pi-skill-fit-20261211-003823/candidate.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T21:29:33.180Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5245,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

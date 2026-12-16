@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "pi-skill-fit",
+    "output": ".archify/architecture-pi-skill-fit-20261211-003823/pi-skill-fit.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/darkrei08/pi-skill-fit.git",
+      "revision": "a82257cd82ee77e909162ecd80a9341beae68a6f"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "operator",
+      "type": "external",
+      "label": "Operator",
+      "sublabel": "shell / CI",
+      "sources": [{ "path": "README.md", "line": 7, "end_line": 9 }]
+    },
+    {
+      "id": "piruntime",
+      "type": "external",
+      "label": "Pi agent session",
+      "sublabel": "fires before_agent_start",
+      "sources": [{ "path": "README.md", "line": 21, "end_line": 25 }]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "CLI driver",
+      "sublabel": "src/cli.js",
+      "sources": [
+        { "path": "src/cli.js", "line": 63, "end_line": 72 },
+        { "path": "bin/pi-skill-fit.js", "line": 1, "end_line": 4 }
+      ]
+    },
+    {
+      "id": "extension",
+      "type": "backend",
+      "label": "Pi extension",
+      "sublabel": "src/extension.js",
+      "sources": [{ "path": "src/extension.js", "line": 72, "end_line": 96 }]
+    },
+    {
+      "id": "discovery",
+      "type": "backend",
+      "label": "Skill discovery",
+      "sublabel": "src/skills.js",
+      "sources": [{ "path": "src/skills.js", "line": 62, "end_line": 89 }]
+    },
+    {
+      "id": "rolefilter",
+      "type": "security",
+      "label": "Role allowlist",
+      "sublabel": "src/role.js",
+      "sources": [
+        { "path": "src/role.js", "line": 18, "end_line": 40 },
+        { "path": "src/role.js", "line": 43, "end_line": 47 }
+      ]
+    },
+    {
+      "id": "overrides",
+      "type": "backend",
+      "label": "Override merge",
+      "sublabel": "src/overrides.js",
+      "sources": [
+        { "path": "src/overrides.js", "line": 41, "end_line": 51 },
+        { "path": "src/overrides.js", "line": 54, "end_line": 58 }
+      ]
+    },
+    {
+      "id": "ranker",
+      "type": "backend",
+      "label": "Token ranker",
+      "sublabel": "src/score.js",
+      "sources": [
+        { "path": "src/score.js", "line": 72, "end_line": 80 },
+        { "path": "src/score.js", "line": 102, "end_line": 128 },
+        { "path": "src/score.js", "line": 134, "end_line": 144 }
+      ]
+    },
+    {
+      "id": "roots",
+      "type": "database",
+      "label": "Skill roots",
+      "sublabel": "SKILL.md frontmatter",
+      "sources": [{ "path": "src/skills.js", "line": 4, "end_line": 27 }]
+    },
+    {
+      "id": "overridesfile",
+      "type": "database",
+      "label": "triggers.json",
+      "sublabel": "$XDG_CONFIG_HOME or ~/.config",
+      "sources": [{ "path": "src/overrides.js", "line": 6, "end_line": 9 }]
+    }
+  ],
+  "connections": [
+    { "id": "task-in", "from": "operator", "to": "cli", "label": "task text + flags", "variant": "emphasis" },
+    { "id": "hook-event", "from": "piruntime", "to": "extension", "label": "before_agent_start, block appended" },
+    { "id": "cli-scan", "from": "cli", "to": "discovery", "label": "scan roots" },
+    { "id": "ext-scan", "from": "extension", "to": "discovery", "label": "scan roots" },
+    { "id": "candidates", "from": "discovery", "to": "rolefilter", "label": "candidate skills", "fromSide": "bottom", "toSide": "top" },
+    { "id": "read-roots", "from": "discovery", "to": "roots", "label": "read frontmatter" },
+    { "id": "allowed", "from": "rolefilter", "to": "overrides", "label": "allowed skills" },
+    { "id": "ext-overrides", "from": "extension", "to": "overrides", "label": "attach override tokens" },
+    { "id": "read-overrides", "from": "overrides", "to": "overridesfile", "label": "read trigger tokens" },
+    { "id": "score", "from": "overrides", "to": "ranker", "label": "skills + task tokens" },
+    { "id": "selected", "from": "ranker", "to": "cli", "label": "selected page" },
+    { "id": "print", "from": "cli", "to": "operator", "label": "table or JSON", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Two drivers, one pipeline",
+      "items": [
+        "CLI: discover, filter by role, merge overrides, rank, print",
+        "Extension: discover, merge overrides, rank in process, no role filter",
+        "Extension writes the block into systemPromptOptions.appendSystemPrompt"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Scoring is token overlap only",
+      "items": [
+        "name term +3, trigger or override token +2, description term +1",
+        "Stopwords, suffixes and short tokens are dropped first",
+        "Score 0 is dropped; ties break on name then path"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Local, read-only inputs",
+      "items": [
+        "Nothing is installed, fetched or embedded; no network",
+        "Overrides live outside the skill so updates do not overwrite them",
+        "Missing root or missing default override file is not an error"
+      ]
+    }
+  ]
+}
